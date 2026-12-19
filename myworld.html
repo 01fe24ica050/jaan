@@ -1,0 +1,414 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For My Beautiful Sister 💖</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    min-height: 100vh;
+    background: linear-gradient(135deg, #ff758c, #ffb6c1, #c8a2ff);
+    color: white;
+    text-align: center;
+    overflow-x: hidden;
+}
+
+.page {
+    display: none;
+    min-height: 100vh;
+    padding: 35px 18px;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    animation: appear 0.8s ease;
+}
+
+.page.active {
+    display: flex;
+}
+
+@keyframes appear {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.card {
+    width: 100%;
+    max-width: 650px;
+    padding: 35px 25px;
+    border-radius: 28px;
+    background: rgba(255,255,255,0.20);
+    border: 1px solid rgba(255,255,255,0.5);
+    box-shadow: 0 10px 35px rgba(100,30,80,0.2);
+    backdrop-filter: blur(12px);
+}
+
+h1 {
+    font-size: clamp(28px, 6vw, 42px);
+    margin-bottom: 20px;
+}
+
+h2 {
+    margin-bottom: 18px;
+}
+
+p {
+    font-size: 17px;
+    line-height: 1.8;
+    margin: 12px 0;
+}
+
+input {
+    width: 85%;
+    max-width: 330px;
+    padding: 15px;
+    border: none;
+    border-radius: 30px;
+    text-align: center;
+    font-size: 17px;
+    margin: 20px 0;
+    outline: none;
+}
+
+button {
+    padding: 14px 27px;
+    border: none;
+    border-radius: 30px;
+    background: white;
+    color: #ed477b;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    margin: 10px;
+    transition: 0.3s;
+}
+
+button:hover {
+    transform: scale(1.06);
+    box-shadow: 0 5px 18px rgba(0,0,0,0.2);
+}
+
+.photo-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 20px;
+    width: 100%;
+    max-width: 850px;
+    margin: 20px auto;
+}
+
+.photo-box {
+    background: white;
+    color: #e94378;
+    padding: 12px 12px 18px;
+    border-radius: 18px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+    transform: rotate(-2deg);
+    transition: 0.3s;
+}
+
+.photo-box:nth-child(even) {
+    transform: rotate(2deg);
+}
+
+.photo-box:hover {
+    transform: rotate(0) scale(1.04);
+}
+
+.photo-box img {
+    width: 100%;
+    height: 210px;
+    object-fit: cover;
+    border-radius: 12px;
+}
+
+.photo-box h3 {
+    margin-top: 12px;
+    font-size: 17px;
+}
+
+.letter {
+    text-align: left;
+}
+
+.gif {
+    width: 220px;
+    max-width: 80%;
+    border-radius: 20px;
+    margin: 20px;
+}
+
+.heart {
+    position: fixed;
+    top: -30px;
+    font-size: 22px;
+    animation: fall linear infinite;
+    pointer-events: none;
+    z-index: 5;
+}
+
+@keyframes fall {
+    to {
+        transform: translateY(110vh) rotate(360deg);
+    }
+}
+
+#message {
+    margin-top: 12px;
+    color: white;
+}
+</style>
+</head>
+
+<body>
+
+<!-- PAGE 1: PASSWORD -->
+<section class="page active" id="page1">
+    <div class="card">
+        <h1>Hey, My Beautiful Sister! 💖</h1>
+        <p>A little surprise is waiting for you.</p>
+        <p>But first, enter our secret password! 🔐</p>
+
+        <input type="password" id="password" placeholder="Enter password">
+        <br>
+        <button onclick="checkPassword()">Open Surprise ❤️</button>
+        <p id="message"></p>
+    </div>
+</section>
+
+<!-- PAGE 2: MUSIC -->
+<section class="page" id="page2">
+    <div class="card">
+        <h1>A Song For My Sister! 🎶</h1>
+        <p>Some songs remind us of beautiful people.</p>
+        <p>This one is for you, my favourite girl! 💗</p>
+
+        <audio id="song" src="song.mp3"></audio>
+
+        <button onclick="playSong()">▶ Play Our Song ❤️</button>
+        <br>
+        
+        <button onclick="showPage(3)">Continue 💕</button>
+    </div>
+</section>
+
+<!-- PAGE 3: MESSAGE -->
+<section class="page" id="page3">
+    <div class="card">
+        <h1>Our Beautiful Bond 🥹❤️</h1>
+
+        <p>
+            We fight, we tease, we argue over silly things,
+            but at the end of the day, you will always be my sister.
+        </p>
+
+        <p>
+            Life is more beautiful because I have you.
+            You are my partner in crime, my happiness
+            and one of my biggest blessings.
+        </p>
+
+        <p>Whatever happens, I will always be there for you! 🫂</p>
+
+        <button onclick="showPage(4)">Continue to Memories 📸</button>
+    </div>
+</section>
+
+<!-- PAGE 4: PHOTO GALLERY -->
+<section class="page" id="page4">
+    <h1>Our Memory Lane 📸💗</h1>
+    <p>Every picture holds a little piece of our story.</p>
+
+    <div class="photo-grid">
+
+        <div class="photo-box">
+            <img src="photo.jpg" alt="Our childhood memory">
+            <h3>Our Childhood Days 🥹❤️</h3>
+        </div>
+
+        <div class="photo-box">
+            <img src="photo2.jpg" alt="Our favourite moment">
+            <h3>My Favourite Moment 💕</h3>
+        </div>
+
+        <div class="photo-box">
+            <img src="photo3.jpg" alt="Our funny memories">
+            <h3>Crazy Sisters 😂</h3>
+        </div>
+
+        <div class="photo-box">
+            <img src="photo4.jpg" alt="Our happy days">
+            <h3>Our Happy Days 🥰</h3>
+        </div>
+
+        <div class="photo-box">
+            <img src="photo5.jpg" alt="Forever together">
+            <h3>Forever Together 💖</h3>
+        </div>
+
+    </div>
+
+    <button onclick="showPage(5)">Next Surprise 💌</button>
+</section>
+
+<!-- PAGE 5: LOVE LETTER -->
+<section class="page" id="page5">
+    <div class="card letter">
+        <h1>Dear Sister ❤️</h1>
+
+        <p>
+            No matter how many people come into my life,
+            having you as my sister will always be one
+            of my greatest blessings. ❤️
+        </p>
+
+        <p>
+            Thank you for all the laughter, silly fights,
+            beautiful memories and endless support.
+        </p>
+
+        <p>
+            You are sometimes my biggest headache,
+            but you are also one of my favourite people
+            in this world! 😂
+        </p>
+
+        <p>
+            I may not say it every day, but I love you
+            more than words can explain.
+        </p>
+
+        <p>Forever grateful to have you! 🫂💗</p>
+
+        <p style="text-align:right;">
+            With lots of love,<br>
+            Your forever partner in crime ❤️
+        </p>
+
+        <button onclick="showPage(6)">One More Surprise 🎁</button>
+    </div>
+</section>
+
+<!-- PAGE 6: HUG -->
+<section class="page" id="page6">
+    <div class="card">
+        <h1>A Big Hug For You! 🫂</h1>
+
+        <img src="love.gif" alt="A warm hug" class="gif">
+
+        <p>
+            Sending you the biggest virtual hug.
+            You deserve all the happiness in the world! 💕
+        </p>
+
+        <button onclick="showPage(7)">Continue ❤️</button>
+    </div>
+</section>
+
+<!-- PAGE 7: QUESTION -->
+<section class="page" id="page7">
+    <div class="card">
+        <h1>One Little Question! 🥹</h1>
+
+        <h2>Will You Be My Forever Sister? ❤️</h2>
+
+        <p>
+            Through every fight, every laugh and every chapter,
+            promise we will always stay together!
+        </p>
+
+        <button onclick="showPage(8)">YESSS! 💖</button>
+    </div>
+</section>
+
+<!-- PAGE 8: FINAL -->
+<section class="page" id="page8">
+    <div class="card">
+        <h1>Forever My Favourite Girl! 💗</h1>
+
+        <h2>My Sister, My Happiness! 🥰</h2>
+
+        <p>
+            You are not just my sister.
+            You are a beautiful part of my life.
+        </p>
+
+        <p>
+            No matter where life takes us,
+            you will always have a special place in my heart.
+        </p>
+
+        <h1>LOVE YOU SO MUCH! ❤️♾️</h1>
+
+        <p>Forever and always, sisters! 🫂</p>
+    </div>
+</section>
+
+<script>
+
+// YOUR WEBSITE PASSWORD IS: loveu
+
+function checkPassword() {
+    const enteredPassword = document.getElementById("password").value;
+
+    if (enteredPassword === "loveu") {
+        document.getElementById("message").innerText = "Correct password! 💖";
+        showPage(2);
+    } else {
+        document.getElementById("message").innerText =
+            "Oops! Wrong password. Try again! 💗";
+    }
+}
+
+function showPage(number) {
+    document.querySelectorAll(".page").forEach(page => {
+        page.classList.remove("active");
+    });
+
+    document.getElementById("page" + number).classList.add("active");
+
+    window.scrollTo(0, 0);
+}
+
+function playSong() {
+    const song = document.getElementById("song");
+    song.play().catch(() => {
+        alert("Please check that song.mp3 is in the same folder.");
+    });
+}
+
+function pauseSong() {
+    document.getElementById("song").pause();
+}
+
+// Falling hearts animation
+function createHeart() {
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = ["❤️", "💗", "💕", "💖", "🩷"][
+        Math.floor(Math.random() * 5)
+    ];
+
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.animationDuration = (4 + Math.random() * 5) + "s";
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => heart.remove(), 9000);
+}
+
+setInterval(createHeart, 500);
+
+</script>
+
+</body>
+</html>
